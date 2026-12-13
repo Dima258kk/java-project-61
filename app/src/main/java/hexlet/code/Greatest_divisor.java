@@ -38,7 +38,9 @@ public class Greatest_divisor {
                                 + " is wrong answer ;(. Correct answer was "
                                 + gcdnumber(firstnumber, secondnumber)
                                 + ". "
-                                + "Let's try again, Sam!");
+                                + "Let's try again, "
+                                + userName
+                                + "!");
                 scanner.close();
                 return;
             }

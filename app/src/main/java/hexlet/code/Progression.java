@@ -51,7 +51,9 @@ public class Progression {
                                 + " is wrong answer ;(. Correct answer was "
                                 + numb
                                 + ". "
-                                + "Let's try again, Sam!");
+                                + "Let's try again, "
+                                + userName
+                                + "!");
                 scanner.close();
                 return;
             }
