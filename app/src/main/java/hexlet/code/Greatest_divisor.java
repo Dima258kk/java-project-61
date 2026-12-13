@@ -26,17 +26,18 @@ public class Greatest_divisor {
             int secondnumber = random.nextInt(20);
 
             System.out.println("Question: " + firstnumber + " " + secondnumber);
-            int answer = scanner.nextInt();
+            String answer = scanner.nextLine().trim();
             System.out.println("Your answer: " + answer);
 
-            if (gcdnumber(firstnumber, secondnumber) == answer) {
-                System.out.println("Correct!");
+            int correct = gcdnumber(firstnumber, secondnumber);
 
+            if (answer.equals(String.valueOf(correct))) {
+                System.out.println("Correct!");
             } else {
                 System.out.println(
                         answer
                                 + " is wrong answer ;(. Correct answer was "
-                                + gcdnumber(firstnumber, secondnumber)
+                                + correct
                                 + ". "
                                 + "Let's try again, "
                                 + userName
