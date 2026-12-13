@@ -18,8 +18,8 @@ public class Game_even {
         System.out.println("Hello, " + userName + "!");
         System.out.println("Answer 'yes' if the number is even, otherwise answer 'no'. ");
         for (int i = 0; i < 3; i++) {
-            int number = random.nextInt(20);
-            System.out.println("Question:" + number);
+            int number = random.nextInt(101);
+            System.out.println("Question: " + number);
             String answer = scanner.nextLine();
 
             boolean correct = predicateSumm(number) == answer.equals("yes");

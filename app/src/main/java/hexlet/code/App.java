@@ -10,13 +10,13 @@ public class App {
                         + "2 - Even\n"
                         + "3 - Calc\n"
                         + "4 - GCD\n"
-                        + "5 - Progres\n"
+                        + "5 - Progression\n"
+                        + "6 - Prime\n"
                         + "0 - Exit");
         Scanner scannerChoice = new Scanner(System.in);
         int number = scannerChoice.nextInt();
         if (number == 2) {
             System.out.println("Your choice: 2");
-            System.out.println("");
             System.out.println("Welcome to the Brain Games!");
             Game_even.even();
         }
@@ -34,6 +34,11 @@ public class App {
             System.out.println("Your choice: 5");
             System.out.println("Welcome to the Brain Games!");
             Progression.progres();
+        }
+        if (number == 6) {
+            System.out.println("Your choice: 6");
+            System.out.println("Welcome to the Brain Games!");
+            Prime.pri();
         }
     }
 }

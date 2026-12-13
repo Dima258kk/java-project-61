@@ -40,7 +40,7 @@ public class Progression {
             String numb = item[choiceNumberCase];
             item[choiceNumberCase] = "..";
 
-            System.out.println("Question:" + Arrays.toString(item));
+            System.out.println("Question: " + Arrays.toString(item));
             int answer = scanner.nextInt();
             System.out.println("Your answer: " + answer);
             if (Integer.toString(answer).equals(numb)) {
