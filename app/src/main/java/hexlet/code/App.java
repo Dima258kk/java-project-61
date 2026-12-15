@@ -14,29 +14,26 @@ public class App {
                         + "6 - Prime\n"
                         + "0 - Exit");
         Scanner scannerChoice = new Scanner(System.in);
-        int number = scannerChoice.nextInt();
-        if (number == 2) {
-            System.out.println("Your choice: 2");
+        System.out.print("Your choice: ");
+        String number = scannerChoice.nextLine();
+
+        if (number.equals("2")) {
             System.out.println("Welcome to the Brain Games!");
             Game_even.even();
         }
-        if (number == 3) {
-            System.out.println("Your choice: 3");
+        if (number.equals("3")) {
             System.out.println("Welcome to the Brain Games!");
             Calculator.calc();
         }
-        if (number == 4) {
-            System.out.println("Your choice: 4");
+        if (number.equals("4")) {
             System.out.println("Welcome to the Brain Games!");
             Greatest_divisor.gcd();
         }
-        if (number == 5) {
-            System.out.println("Your choice: 5");
+        if (number.equals("5")) {
             System.out.println("Welcome to the Brain Games!");
             Progression.progres();
         }
-        if (number == 6) {
-            System.out.println("Your choice: 6");
+        if (number.equals("6")) {
             System.out.println("Welcome to the Brain Games!");
             Prime.pri();
         }
