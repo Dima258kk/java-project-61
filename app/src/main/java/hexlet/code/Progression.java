@@ -1,6 +1,5 @@
 package hexlet.code;
 
-import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -39,8 +38,13 @@ public class Progression {
             int choiceNumberCase = random.nextInt(item.length);
             String numb = item[choiceNumberCase];
             item[choiceNumberCase] = "..";
+            String result = "";
 
-            System.out.println("Question: " + Arrays.toString(item));
+            for (int y = 0; y < 10; y++) {
+                result = result + item[y] + " ";
+            }
+
+            System.out.println("Question: " + result);
             int answer = scanner.nextInt();
             System.out.println("Your answer: " + answer);
             if (Integer.toString(answer).equals(numb)) {
