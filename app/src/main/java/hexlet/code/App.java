@@ -17,6 +17,11 @@ public class App {
         System.out.print("Your choice: ");
         String number = scannerChoice.nextLine();
 
+        if (number.equals("1")) {
+            System.out.println("Welcome to the Brain Games!");
+            Cli.cli();
+        }
+
         if (number.equals("2")) {
             System.out.println("Welcome to the Brain Games!");
             Game_even.even();
