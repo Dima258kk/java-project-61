@@ -1,5 +1,7 @@
 package hexlet.code;
 
+import hexlet.code.games.*;
+
 import java.util.Scanner;
 
 public class App {
@@ -24,7 +26,7 @@ public class App {
 
         if (number.equals("2")) {
             System.out.println("Welcome to the Brain Games!");
-            Game_even.even();
+            GameEven.play();
         }
         if (number.equals("3")) {
             System.out.println("Welcome to the Brain Games!");
