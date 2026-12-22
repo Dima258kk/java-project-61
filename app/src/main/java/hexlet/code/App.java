@@ -1,7 +1,6 @@
 package hexlet.code;
 
 import hexlet.code.games.*;
-
 import java.util.Scanner;
 
 public class App {
@@ -30,19 +29,19 @@ public class App {
         }
         if (number.equals("3")) {
             System.out.println("Welcome to the Brain Games!");
-            Calculator.calc();
+            Calculator.play();
         }
         if (number.equals("4")) {
             System.out.println("Welcome to the Brain Games!");
-            Greatest_divisor.gcd();
+            Greatest_divisor.play();
         }
         if (number.equals("5")) {
             System.out.println("Welcome to the Brain Games!");
-            Progression.progres();
+            Progression.play();
         }
         if (number.equals("6")) {
             System.out.println("Welcome to the Brain Games!");
-            Prime.pri();
+            Prime.play();
         }
     }
 }

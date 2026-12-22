@@ -1,12 +1,9 @@
 package hexlet.code.games;
 
 import hexlet.code.Engine;
-
 import java.util.Random;
 
-public final class GameEven {
-    public static final int YES = 1;
-    public static final int NO = 2;
+public class GameEven {
     private static final int MAX_NUMBER = 100;
 
     public static boolean isEven(int number) {

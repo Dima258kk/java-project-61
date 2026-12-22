@@ -1,7 +1,7 @@
 package hexlet.code.games;
 
+import hexlet.code.Engine;
 import java.util.Random;
-import java.util.Scanner;
 
 public class Progression {
     private static final Random random = new Random();
@@ -25,44 +25,21 @@ public class Progression {
         return newstring;
     }
 
-    public static void progres() {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("May I have your name? ");
-        String userName = scanner.nextLine();
-        System.out.println("Hello, " + userName + "!");
-        System.out.println("What number is missing in the progression? ");
-
-        for (int i = 0; i < 3; i++) {
+    public static void play() {
+        String description = "What number is missing in the progression? ";
+        String[][] rounds = new String[Engine.ROUNDS_COUNT][2];
+        for (int i = 0; i < Engine.ROUNDS_COUNT; i++) {
             String[] item = methodProgression();
             int choiceNumberCase = random.nextInt(item.length);
             String numb = item[choiceNumberCase];
             item[choiceNumberCase] = "..";
             String result = "";
-
             for (int y = 0; y < 10; y++) {
                 result = result + item[y] + " ";
             }
-
-            System.out.println("Question: " + result);
-            int answer = scanner.nextInt();
-            System.out.println("Your answer: " + answer);
-            if (Integer.toString(answer).equals(numb)) {
-                System.out.println("Correct!");
-            } else {
-                System.out.println(
-                        answer
-                                + " is wrong answer ;(. Correct answer was "
-                                + numb
-                                + ". "
-                                + "Let's try again, "
-                                + userName
-                                + "!");
-                scanner.close();
-                return;
-            }
+            rounds[i][0] = result;
+            rounds[i][1] = numb;
         }
-        System.out.println("Congratulations, " + userName + "!");
-        scanner.close();
+        Engine.run(description, rounds);
     }
 }

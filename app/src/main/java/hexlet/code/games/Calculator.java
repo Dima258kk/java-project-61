@@ -1,7 +1,7 @@
 package hexlet.code.games;
 
+import hexlet.code.Engine;
 import java.util.Random;
-import java.util.Scanner;
 
 public class Calculator {
     private static final Random random = new Random();
@@ -12,20 +12,14 @@ public class Calculator {
         return operators[number];
     }
 
-    public static void calc() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("May I have your name? ");
-        String userName = scanner.nextLine();
-        System.out.println("Hello, " + userName + "!");
-        System.out.println("What is the result of the expression? ");
-        for (int i = 0; i < 3; i++) {
+    public static void play() {
+        String description = "What is the result of the expression? ";
+        String[][] rounds = new String[Engine.ROUNDS_COUNT][2];
+
+        for (int i = 0; i < Engine.ROUNDS_COUNT; i++) {
             int firstnumber = random.nextInt(20);
             int secondnumber = random.nextInt(20);
             char operation = predicateoperat();
-            System.out.println("Question: " + firstnumber + " " + operation + " " + secondnumber);
-            int answer = scanner.nextInt();
-            System.out.println("Your answer: " + answer);
-
             int correctAnswer =
                     switch (operation) {
                         case '+' -> firstnumber + secondnumber;
@@ -33,24 +27,9 @@ public class Calculator {
                         case '*' -> firstnumber * secondnumber;
                         default -> 0;
                     };
-            boolean isCorrect = correctAnswer == answer;
-            if (isCorrect) {
-                System.out.println("Correct!");
-
-            } else {
-                System.out.println(
-                        answer
-                                + " is wrong answer ;(. Correct answer was "
-                                + correctAnswer
-                                + ". "
-                                + "Let's try again, "
-                                + userName
-                                + "!");
-                scanner.close();
-                return;
-            }
+            rounds[i][0] = firstnumber + " " + operation + " " + secondnumber;
+            rounds[i][1] = Integer.toString(correctAnswer);
         }
-        System.out.println("Congratulations, " + userName + "!");
-        scanner.close();
+        Engine.run(description, rounds);
     }
 }
